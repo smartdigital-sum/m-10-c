@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAM — Road Trip & Self-Drive Journeys</title>
+  <meta name="description" content="ROAM crafts unforgettable self-drive road trip experiences across India and beyond. Rent, plan, and hit the open road." />
+  <meta property="og:title" content="ROAM — Road Trip & Self-Drive Journeys" />
+  <meta property="og:description" content="Unforgettable self-drive road trip experiences across India. Leh-Manali, Spiti Valley, Rajasthan & more. Plan your route today." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛣</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon"><i class="fas fa-route"></i></span>
+        <span class="logo-text">ROAM</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#routes">Routes</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#howit">How It Works</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#booking" class="nav-cta">Plan My Trip <i class="fas fa-arrow-right"></i></a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=90&auto=format&fit=crop" alt="Open road" class="hero-img" loading="lazy" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-badge-tl badge-float">
+      <i class="fas fa-car"></i><span>Self-Drive Freedom</span>
+    </div>
+    <div class="hero-badge-tr badge-float">
+      <i class="fas fa-map-marked-alt"></i><span>GPS Included</span>
+    </div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Est. 2018 &middot; India's Road Trip Specialists</span>
+      <h1 class="hero-headline">
+        <span class="line-1">The Road</span>
+        <span class="line-2 accent-text">Calls You.</span>
+      </h1>
+      <p class="hero-sub">Curated self-drive routes, handpicked vehicles &amp; 24/7 road support.<br/>No driver. No schedule. Just you and the highway.</p>
+      <div class="hero-actions">
+        <a href="#routes" class="btn btn-accent"><i class="fas fa-map"></i> Explore Routes</a>
+        <a href="#booking" class="btn btn-ghost">Plan My Trip</a>
+      </div>
+      <div class="hero-search">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="heroSearch" placeholder="Search a route or destination..." autocomplete="off" />
+          <div class="search-dropdown" id="searchDropdown">
+            <div class="search-item" data-val="Leh–Manali Highway"><i class="fas fa-mountain"></i><span>Leh–Manali Highway</span><em>Himalayas</em></div>
+            <div class="search-item" data-val="Coastal Karnataka Drive"><i class="fas fa-water"></i><span>Coastal Karnataka Drive</span><em>West Coast</em></div>
+            <div class="search-item" data-val="Rajasthan Desert Circuit"><i class="fas fa-sun"></i><span>Rajasthan Desert Circuit</span><em>Northwest India</em></div>
+            <div class="search-item" data-val="Spiti Valley Loop"><i class="fas fa-snowflake"></i><span>Spiti Valley Loop</span><em>Himachal Pradesh</em></div>
+            <div class="search-item" data-val="Northeast Backroads"><i class="fas fa-tree"></i><span>Northeast Backroads</span><em>Assam &amp; Meghalaya</em></div>
+          </div>
+        </div>
+        <button class="search-btn" id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="hero-stats-strip">
+      <div class="hstat"><span class="hstat-num">180+</span><span class="hstat-label">Routes Mapped</span></div>
+      <div class="stat-sep"></div>
+      <div class="hstat"><span class="hstat-num">3,200+</span><span class="hstat-label">Road Trippers</span></div>
+      <div class="stat-sep"></div>
+      <div class="hstat"><span class="hstat-num">50+</span><span class="hstat-label">Vehicles</span></div>
+      <div class="stat-sep"></div>
+      <div class="hstat"><span class="hstat-num">24/7</span><span class="hstat-label">Road Support</span></div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="route-marquee">
+    <div class="marquee-track">
+      <span><i class="fas fa-road"></i> Leh–Manali</span>
+      <span><i class="fas fa-road"></i> Spiti Valley</span>
+      <span><i class="fas fa-road"></i> Coastal Karnataka</span>
+      <span><i class="fas fa-road"></i> Rajasthan Circuit</span>
+      <span><i class="fas fa-road"></i> Northeast Backroads</span>
+      <span><i class="fas fa-road"></i> Coorg–Ooty Loop</span>
+      <span><i class="fas fa-road"></i> Rann of Kutch</span>
+      <span><i class="fas fa-road"></i> Andaman Island Drive</span>
+      <span><i class="fas fa-road"></i> Leh–Manali</span>
+      <span><i class="fas fa-road"></i> Spiti Valley</span>
+      <span><i class="fas fa-road"></i> Coastal Karnataka</span>
+      <span><i class="fas fa-road"></i> Rajasthan Circuit</span>
+      <span><i class="fas fa-road"></i> Northeast Backroads</span>
+      <span><i class="fas fa-road"></i> Coorg–Ooty Loop</span>
+      <span><i class="fas fa-road"></i> Rann of Kutch</span>
+      <span><i class="fas fa-road"></i> Andaman Island Drive</span>
+    </div>
+  </div>
+
+  <!-- ROUTES -->
+  <section id="routes" class="section routes-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Curated Routes</span>
+        <h2 class="section-title">Pick Your <em>Road</em></h2>
+        <p class="section-sub">Every route is GPS-mapped, pit-stop planned, and road-tested by our team.</p>
+      </div>
+      <div class="filter-tabs reveal">
+        <button class="ftab active" data-filter="all">All Routes</button>
+        <button class="ftab" data-filter="mountain">Mountain</button>
+        <button class="ftab" data-filter="coastal">Coastal</button>
+        <button class="ftab" data-filter="desert">Desert</button>
+        <button class="ftab" data-filter="forest">Forest</button>
+      </div>
+      <div class="routes-grid" id="routesGrid">
+
+        <div class="route-card card-large reveal" data-category="mountain">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85&auto=format&fit=crop" alt="Leh Manali" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip">Mountain</div>
+            <div class="rcard-info">
+              <h3>Leh–Manali Highway</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 479 km</span>
+                <span><i class="fas fa-clock"></i> 7–10 Days</span>
+                <span><i class="fas fa-tachometer-alt"></i> Expert</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹28,000 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="1">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-card card-tall reveal" data-category="mountain">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=85&auto=format&fit=crop" alt="Spiti Valley" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip chip-blue">Alpine</div>
+            <div class="rcard-info">
+              <h3>Spiti Valley Loop</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 650 km</span>
+                <span><i class="fas fa-clock"></i> 8–12 Days</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹32,000 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="2">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-card reveal" data-category="coastal">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85&auto=format&fit=crop" alt="Coastal Karnataka" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip chip-teal">Coastal</div>
+            <div class="rcard-info">
+              <h3>Coastal Karnataka Drive</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 320 km</span>
+                <span><i class="fas fa-clock"></i> 4–5 Days</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹14,500 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="3">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-card reveal" data-category="desert">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&q=85&auto=format&fit=crop" alt="Rajasthan Desert" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip chip-amber">Desert</div>
+            <div class="rcard-info">
+              <h3>Rajasthan Desert Circuit</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 1,100 km</span>
+                <span><i class="fas fa-clock"></i> 10–14 Days</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹38,000 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="4">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-card card-wide reveal" data-category="forest">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=85&auto=format&fit=crop" alt="Northeast Backroads" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip chip-green">Forest</div>
+            <div class="rcard-info">
+              <h3>Northeast Backroads</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 900 km</span>
+                <span><i class="fas fa-clock"></i> 10–12 Days</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹35,000 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="5">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-card reveal" data-category="coastal">
+          <div class="rcard-img">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=85&auto=format&fit=crop" alt="Coorg Ooty" loading="lazy" />
+          </div>
+          <div class="rcard-overlay">
+            <div class="rcard-chip chip-green">Forest</div>
+            <div class="rcard-info">
+              <h3>Coorg–Ooty Loop</h3>
+              <div class="rcard-meta">
+                <span><i class="fas fa-road"></i> 280 km</span>
+                <span><i class="fas fa-clock"></i> 3–4 Days</span>
+              </div>
+              <div class="rcard-price-row">
+                <span class="rcard-from">From</span>
+                <span class="rcard-price">₹12,000 <small>/trip</small></span>
+              </div>
+              <button class="btn-explore" data-id="6">Explore Route <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="routes-cta reveal">
+        <p>Can't find your dream route?</p>
+        <a href="#booking" class="btn btn-outline-accent">Build a Custom Route <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section id="fleet" class="section fleet-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Our Fleet</span>
+        <h2 class="section-title">Choose Your <em>Machine</em></h2>
+        <p class="section-sub">Every vehicle is serviced, insured, and road-ready. GPS and emergency kit included.</p>
+      </div>
+      <div class="fleet-grid">
+
+        <div class="fleet-card reveal">
+          <div class="fleet-img">
+            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80&auto=format&fit=crop" alt="SUV" loading="lazy" />
+            <div class="fleet-badge">Most Popular</div>
+          </div>
+          <div class="fleet-body">
+            <h3>Premium SUV</h3>
+            <p>Perfect for mountain and off-road routes. 4WD, high ground clearance, spacious boot.</p>
+            <div class="fleet-specs">
+              <span><i class="fas fa-users"></i> 5 Seats</span>
+              <span><i class="fas fa-gas-pump"></i> Diesel</span>
+              <span><i class="fas fa-cog"></i> Auto/Manual</span>
+              <span><i class="fas fa-snowflake"></i> AC</span>
+            </div>
+            <div class="fleet-footer">
+              <div class="fleet-price"><span>From</span><strong>₹3,500<small>/day</small></strong></div>
+              <a href="#booking" class="btn btn-accent btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-card reveal">
+          <div class="fleet-img">
+            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80&auto=format&fit=crop" alt="Hatchback" loading="lazy" />
+          </div>
+          <div class="fleet-body">
+            <h3>Compact Hatchback</h3>
+            <p>Ideal for coastal and city routes. Fuel-efficient, easy to park, great for couples.</p>
+            <div class="fleet-specs">
+              <span><i class="fas fa-users"></i> 4 Seats</span>
+              <span><i class="fas fa-gas-pump"></i> Petrol</span>
+              <span><i class="fas fa-cog"></i> Manual</span>
+              <span><i class="fas fa-snowflake"></i> AC</span>
+            </div>
+            <div class="fleet-footer">
+              <div class="fleet-price"><span>From</span><strong>₹1,800<small>/day</small></strong></div>
+              <a href="#booking" class="btn btn-accent btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-card reveal">
+          <div class="fleet-img">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="Motorcycle" loading="lazy" />
+            <div class="fleet-badge badge-red">Adventure</div>
+          </div>
+          <div class="fleet-body">
+            <h3>Royal Enfield 350</h3>
+            <p>The classic road trip companion. Built for mountain passes and open highways.</p>
+            <div class="fleet-specs">
+              <span><i class="fas fa-user"></i> 2 Riders</span>
+              <span><i class="fas fa-gas-pump"></i> Petrol</span>
+              <span><i class="fas fa-tachometer-alt"></i> 350cc</span>
+              <span><i class="fas fa-toolbox"></i> Kit Incl.</span>
+            </div>
+            <div class="fleet-footer">
+              <div class="fleet-price"><span>From</span><strong>₹1,200<small>/day</small></strong></div>
+              <a href="#booking" class="btn btn-accent btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-card reveal">
+          <div class="fleet-img">
+            <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&q=80&auto=format&fit=crop" alt="Camper Van" loading="lazy" />
+            <div class="fleet-badge badge-purple">Premium</div>
+          </div>
+          <div class="fleet-body">
+            <h3>Camper Van</h3>
+            <p>Sleep under the stars. Fully equipped kitchenette, fold-out bed, solar power.</p>
+            <div class="fleet-specs">
+              <span><i class="fas fa-users"></i> 4 Berth</span>
+              <span><i class="fas fa-gas-pump"></i> Diesel</span>
+              <span><i class="fas fa-bed"></i> Sleeps 4</span>
+              <span><i class="fas fa-solar-panel"></i> Solar</span>
+            </div>
+            <div class="fleet-footer">
+              <div class="fleet-price"><span>From</span><strong>₹5,500<small>/day</small></strong></div>
+              <a href="#booking" class="btn btn-accent btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="howit" class="section howit-section">
+    <div class="howit-bg-glow"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">The Process</span>
+        <h2 class="section-title">Hit the Road in <em>4 Steps</em></h2>
+        <p class="section-sub">We handle the planning. You handle the driving.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-item reveal">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h4>Choose a Route</h4>
+          <p>Browse our curated routes or tell us your dream destination and we'll map it out.</p>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step-item reveal">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fas fa-car"></i></div>
+          <h4>Pick Your Vehicle</h4>
+          <p>Select from our fleet — SUV, hatchback, motorcycle, or camper van.</p>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step-item reveal">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+          <h4>Get Your Kit</h4>
+          <p>Receive your GPS device, route booklet, emergency kit, and 24/7 support number.</p>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step-item reveal">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="fas fa-road"></i></div>
+          <h4>Drive Free</h4>
+          <p>No driver, no fixed schedule. Stop wherever you want, stay as long as you like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="section stats-section">
+    <div class="stats-bg"></div>
+    <div class="stats-overlay"></div>
+    <div class="container stats-inner">
+      <div class="stat-item reveal">
+        <span class="stat-big" data-target="3200">0</span><span class="stat-suf">+</span>
+        <span class="stat-lbl">Road Trippers</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item reveal">
+        <span class="stat-big" data-target="180">0</span><span class="stat-suf">+</span>
+        <span class="stat-lbl">Routes Mapped</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item reveal">
+        <span class="stat-big" data-target="98">0</span><span class="stat-suf">%</span>
+        <span class="stat-lbl">Would Drive Again</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item reveal">
+        <span class="stat-big" data-target="50">0</span><span class="stat-suf">+</span>
+        <span class="stat-lbl">Vehicles in Fleet</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="stories" class="section testi-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Road Stories</span>
+        <h2 class="section-title">From the <em>Open Road</em></h2>
+      </div>
+      <div class="testi-carousel" id="testiCarousel">
+
+        <div class="testi-slide active">
+          <div class="testi-quote">&ldquo;</div>
+          <p class="testi-text">The Leh–Manali route with ROAM was the most exhilarating experience of my life. The GPS kit was spot-on, the SUV handled every pass like a beast, and the route booklet had hidden gems no travel blog mentions.</p>
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="testi-tag">Leh–Manali Highway</span>
+          </div>
+          <div class="testi-client">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#e85d04,#f48c06)">A</div>
+            <div><strong>Aryan Kapoor</strong><span>Pune &middot; Solo Rider</span></div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-quote">&ldquo;</div>
+          <p class="testi-text">We did the Coastal Karnataka drive in a hatchback — four friends, four days, zero plans. ROAM's route booklet had the best shack restaurants and hidden beaches. Absolutely perfect trip.</p>
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="testi-tag">Coastal Karnataka</span>
+          </div>
+          <div class="testi-client">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#0077b6,#00b4d8)">S</div>
+            <div><strong>Sneha & Friends</strong><span>Bangalore &middot; Group Trip</span></div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-quote">&ldquo;</div>
+          <p class="testi-text">The camper van through Rajasthan was a dream. Woke up to sand dunes, had chai at a dhaba, slept under a billion stars. ROAM's 24/7 support saved us when we had a flat tyre at midnight — they were there in 40 minutes.</p>
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="testi-tag">Rajasthan Desert Circuit</span>
+          </div>
+          <div class="testi-client">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#7b2d8b,#c77dff)">P</div>
+            <div><strong>Priya & Rohan</strong><span>Delhi &middot; Couple Trip</span></div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-quote">&ldquo;</div>
+          <p class="testi-text">Spiti on a Royal Enfield — bucket list done. ROAM's team briefed us on every tricky section, gave us altitude sickness meds, and the bike was in perfect condition. This is how road trips should be done.</p>
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="testi-tag">Spiti Valley Loop</span>
+          </div>
+          <div class="testi-client">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#2d6a4f,#52b788)">V</div>
+            <div><strong>Vikram Singh</strong><span>Jaipur &middot; Biker</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="testiPrev"><i class="fas fa-chevron-left"></i></button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-btn" id="testiNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking" class="section booking-section">
+    <div class="booking-bg-img">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80&auto=format&fit=crop" alt="Road at night" loading="lazy" />
+    </div>
+    <div class="booking-overlay"></div>
+    <div class="container booking-inner">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Plan Your Trip</span>
+        <h2 class="section-title light-title">Ready to <em>Roll?</em></h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.6)">Fill in your details and we'll send you a custom route plan within 24 hours.</p>
+      </div>
+      <form class="booking-form reveal" id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="bName" placeholder="Your name" required />
+            <span class="ferr" id="bNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Phone</label>
+            <input type="tel" id="bPhone" placeholder="+91 98765 43210" required />
+            <span class="ferr" id="bPhoneErr"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-map"></i> Route / Destination</label>
+            <select id="bRoute" required>
+              <option value="">Select a route...</option>
+              <option>Leh–Manali Highway</option>
+              <option>Spiti Valley Loop</option>
+              <option>Coastal Karnataka Drive</option>
+              <option>Rajasthan Desert Circuit</option>
+              <option>Northeast Backroads</option>
+              <option>Coorg–Ooty Loop</option>
+              <option>Custom Route</option>
+            </select>
+            <span class="ferr" id="bRouteErr"></span>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-car"></i> Vehicle Type</label>
+            <select id="bVehicle">
+              <option value="">Select vehicle...</option>
+              <option>Premium SUV</option>
+              <option>Compact Hatchback</option>
+              <option>Royal Enfield 350</option>
+              <option>Camper Van</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Start Date</label>
+            <input type="date" id="bDate" required />
+            <span class="ferr" id="bDateErr"></span>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-users"></i> Group Size</label>
+            <input type="number" id="bGroup" placeholder="e.g. 2" min="1" max="20" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-comment"></i> Tell us more</label>
+          <textarea id="bMsg" rows="3" placeholder="Any special requirements, experience level, budget range..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent btn-full" id="bSubmit">
+          <i class="fas fa-paper-plane"></i> Send My Trip Request
+        </button>
+        <div class="form-success" id="bSuccess" role="alert" aria-live="polite">
+          <i class="fas fa-check-circle"></i> <strong>Request Sent!</strong> We'll reach out within 24 hours.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2 class="section-title">Contact <em>ROAM</em></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <h4>Call Us</h4>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="tel:+919876543211">+91 98765 43211</a>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <h4>Email</h4>
+          <a href="mailto:hello@roamroads.in">hello@roamroads.in</a>
+          <a href="mailto:support@roamroads.in">support@roamroads.in</a>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h4>Base Camps</h4>
+          <p>Bangalore &bull; Delhi &bull; Manali &bull; Leh</p>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/919876543210" target="_blank">Chat with us</a>
+          <p>Available 8am – 10pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a href="#hero" class="footer-logo"><i class="fas fa-route"></i> ROAM</a>
+          <p>India's most trusted self-drive road trip platform. We map the roads so you can own them.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Routes</h5>
+          <ul>
+            <li><a href="#">Leh–Manali</a></li>
+            <li><a href="#">Spiti Valley</a></li>
+            <li><a href="#">Coastal Karnataka</a></li>
+            <li><a href="#">Rajasthan Circuit</a></li>
+            <li><a href="#">Northeast Backroads</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About ROAM</a></li>
+            <li><a href="#">Our Fleet</a></li>
+            <li><a href="#">Road Safety</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Newsletter</h5>
+          <p>Get new routes, travel tips and exclusive deals.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" />
+            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+          </form>
+          <p class="newsletter-ok" id="newsletterOk" style="display:none;color:#f48c06;font-size:0.85rem;margin-top:8px;">You're in! Watch your inbox.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 ROAM Roads Pvt. Ltd. &bull; All rights reserved &bull; <a href="#">Privacy Policy</a> &bull; <a href="#">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ROUTE DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Route details">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
