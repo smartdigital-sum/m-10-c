@@ -8,15 +8,44 @@
   <meta property="og:title" content="ROAM — Road Trip & Self-Drive Journeys" />
   <meta property="og:description" content="Unforgettable self-drive road trip experiences across India. Leh-Manali, Spiti Valley, Rajasthan & more. Plan your route today." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=630&fit=crop&q=85" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=630&fit=crop&q=85" />
+  <meta name="theme-color" content="#f48c06" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛣</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=85&auto=format&fit=crop" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "ROAM Roads",
+    "description": "Self-drive road trip specialists crafting curated journeys across India.",
+    "url": "https://roamroads.in",
+    "telephone": "+91-98765-43210",
+    "email": "hello@roamroads.in",
+    "priceRange": "₹12,000 – ₹38,000",
+    "areaServed": "India",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN",
+      "addressLocality": "Bangalore"
+    },
+    "sameAs": [
+      "https://instagram.com/roamroads",
+      "https://youtube.com/roamroads"
+    ]
+  }
+  </script>
 </head>
 <body>
+
+  <a href="#routes" class="skip-link">Skip to main content</a>
 
   <!-- SCROLL PROGRESS -->
   <div class="scroll-bar" id="scrollBar"></div>
@@ -36,7 +65,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="#booking" class="nav-cta">Plan My Trip <i class="fas fa-arrow-right"></i></a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -45,7 +74,7 @@
   <!-- HERO -->
   <section id="hero" class="hero">
     <div class="hero-bg">
-      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=90&auto=format&fit=crop" alt="Open road" class="hero-img" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=85&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=768&q=80&auto=format&fit=crop 768w, https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1280&q=82&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=85&auto=format&fit=crop 1920w" sizes="100vw" alt="Sunlit winding mountain road stretching into the horizon" class="hero-img" fetchpriority="high" />
     </div>
     <div class="hero-overlay"></div>
     <div class="hero-badge-tl badge-float">
@@ -609,7 +638,7 @@
         <div class="contact-card reveal">
           <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
           <h4>WhatsApp</h4>
-          <a href="https://wa.me/919876543210" target="_blank">Chat with us</a>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">Chat with us</a>
           <p>Available 8am – 10pm</p>
         </div>
       </div>
@@ -669,8 +698,8 @@
   </footer>
 
   <!-- FLOATING BUTTONS -->
-  <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+  <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
   </a>
   <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Back to top">
     <i class="fas fa-chevron-up"></i>

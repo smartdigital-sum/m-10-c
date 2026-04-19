@@ -2,6 +2,13 @@
    ROAM — Road Trip & Self-Drive | script.js
 ========================================================================== */
 
+const CONFIG = {
+  whatsapp: 'https://wa.me/919876543210',
+  phone: '+919876543210',
+  formStorageKey: 'roam_booking_draft',
+  prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+
 const routeData = {
   1: {
     title: "Leh–Manali Highway",
@@ -73,16 +80,42 @@ const routeData = {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. Scroll progress + navbar + scroll-top
+  // 1. Scroll progress + navbar + scroll-top + parallax + scroll-spy
   const scrollBar = document.getElementById('scrollBar');
   const navbar = document.getElementById('navbar');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const heroImg = document.querySelector('.hero-img');
+  const navLinkEls = document.querySelectorAll('.nav-links a');
+  const sections = Array.from(navLinkEls).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
+  let ticking = false;
   window.addEventListener('scroll', () => {
-    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-    scrollBar.style.width = scrolled + '%';
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-    scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (y / docH) * 100 + '%';
+      navbar.classList.toggle('scrolled', y > 50);
+      scrollTopBtn.classList.toggle('visible', y > 500);
+
+      // Subtle hero parallax
+      if (heroImg && y < window.innerHeight && !CONFIG.prefersReducedMotion) {
+        heroImg.style.transform = `scale(1.04) translateY(${y * 0.25}px)`;
+      }
+
+      // Scroll-spy: find the section currently in view
+      let activeId = '';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 120 && rect.bottom >= 120) { activeId = sec.id; break; }
+      }
+      navLinkEls.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      });
+
+      ticking = false;
+    });
   });
 
   scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -90,26 +123,78 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Mobile menu
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
+  const closeMobileMenu = () => {
+    navLinks.classList.remove('mobile-open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+  };
   hamburger.addEventListener('click', () => {
-    const open = navLinks.style.display === 'flex';
-    navLinks.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,10,0.97);padding:2rem;gap:1.5rem;';
+    const open = navLinks.classList.toggle('mobile-open');
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+  document.addEventListener('click', e => {
+    if (!navLinks.classList.contains('mobile-open')) return;
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) closeMobileMenu();
   });
 
-  // 3. Hero search dropdown
+  // 3. Hero search — dropdown + keyboard nav + submit
   const heroSearch = document.getElementById('heroSearch');
   const searchDropdown = document.getElementById('searchDropdown');
+  const searchBtn = document.getElementById('searchBtn');
+  const searchItems = () => Array.from(document.querySelectorAll('.search-item'));
+  let searchIdx = -1;
+
+  const setSearchActive = (i) => {
+    const items = searchItems();
+    items.forEach(el => el.classList.remove('kb-active'));
+    if (i >= 0 && items[i]) {
+      items[i].classList.add('kb-active');
+      items[i].scrollIntoView({ block: 'nearest' });
+    }
+    searchIdx = i;
+  };
+
+  const submitHeroSearch = () => {
+    const v = heroSearch.value.trim();
+    if (!v) { heroSearch.focus(); return; }
+    const routeSel = document.getElementById('bRoute');
+    const match = Array.from(routeSel.options).find(o => o.value.toLowerCase() === v.toLowerCase());
+    routeSel.value = match ? match.value : 'Custom Route';
+    searchDropdown.classList.remove('active');
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('bName').focus(), 700);
+  };
+
   if (heroSearch) {
     heroSearch.addEventListener('focus', () => searchDropdown.classList.add('active'));
+    heroSearch.addEventListener('input', () => { setSearchActive(-1); });
     document.addEventListener('click', e => {
       if (!heroSearch.contains(e.target) && !searchDropdown.contains(e.target))
         searchDropdown.classList.remove('active');
     });
-    document.querySelectorAll('.search-item').forEach(item => {
+    searchItems().forEach((item, i) => {
       item.addEventListener('click', () => {
         heroSearch.value = item.dataset.val;
         searchDropdown.classList.remove('active');
+        submitHeroSearch();
       });
+      item.addEventListener('mouseenter', () => setSearchActive(i));
     });
+    heroSearch.addEventListener('keydown', e => {
+      const items = searchItems();
+      if (e.key === 'ArrowDown') { e.preventDefault(); setSearchActive(Math.min(searchIdx + 1, items.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setSearchActive(Math.max(searchIdx - 1, 0)); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (searchIdx >= 0 && items[searchIdx]) heroSearch.value = items[searchIdx].dataset.val;
+        submitHeroSearch();
+      } else if (e.key === 'Escape') {
+        searchDropdown.classList.remove('active'); heroSearch.blur();
+      }
+    });
+    searchBtn.addEventListener('click', submitHeroSearch);
   }
 
   // 4. Scroll reveal
@@ -129,14 +214,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeCards = document.querySelectorAll('.route-card');
   ftabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      ftabs.forEach(t => t.classList.remove('active'));
+      ftabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       const filter = tab.dataset.filter;
-      routeCards.forEach(card => {
+      routeCards.forEach((card, i) => {
         const show = filter === 'all' || card.dataset.category === filter;
-        card.style.display = show ? '' : 'none';
-        if (show) setTimeout(() => card.classList.add('active'), 50);
-        else card.classList.remove('active');
+        if (show) {
+          card.style.display = '';
+          card.style.animation = 'none';
+          requestAnimationFrame(() => {
+            card.style.animation = `cardFadeIn 0.5s ${i * 60}ms both cubic-bezier(0.25,1,0.5,1)`;
+          });
+        } else {
+          card.style.display = 'none';
+        }
       });
     });
   });
@@ -149,7 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
       counted = true;
       statNums.forEach(el => {
         const target = +el.dataset.target;
-        const inc = target / (2000 / 16);
+        const duration = CONFIG.prefersReducedMotion ? 0 : 2000;
+        if (!duration) { el.textContent = target.toLocaleString(); return; }
+        const inc = target / (duration / 16);
         let cur = 0;
         const tick = () => {
           cur += inc;
@@ -171,9 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (dotsContainer) {
     slides.forEach((_, i) => {
-      const dot = document.createElement('div');
+      const dot = document.createElement('button');
       dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('role', 'button');
       dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
       dot.addEventListener('click', () => { goTo(i); resetAuto(); });
       dotsContainer.appendChild(dot);
@@ -192,26 +285,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function resetAuto() {
     clearInterval(autoplay);
-    autoplay = setInterval(() => goTo(current + 1), 5000);
+    if (!CONFIG.prefersReducedMotion) autoplay = setInterval(() => goTo(current + 1), 5500);
   }
 
   document.getElementById('testiPrev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
   document.getElementById('testiNext').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+  // Pause autoplay on hover
+  const testiCarousel = document.getElementById('testiCarousel');
+  if (testiCarousel) {
+    testiCarousel.addEventListener('mouseenter', () => clearInterval(autoplay));
+    testiCarousel.addEventListener('mouseleave', resetAuto);
+  }
   resetAuto();
 
   // 8. Route modal
   const modalOverlay = document.getElementById('modalOverlay');
   const modalClose = document.getElementById('modalClose');
   const modalContent = document.getElementById('modalContent');
+  let lastFocused = null;
+
+  const trapFocus = (e) => {
+    if (!modalOverlay.classList.contains('open')) return;
+    if (e.key !== 'Tab') return;
+    const focusable = modalOverlay.querySelectorAll('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
+  const prefillRouteAndBook = (routeTitle) => {
+    const sel = document.getElementById('bRoute');
+    const match = Array.from(sel.options).find(o => o.value === routeTitle);
+    if (match) sel.value = routeTitle;
+    closeModal();
+    setTimeout(() => {
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('bName').focus(), 600);
+    }, 200);
+  };
 
   document.querySelectorAll('.btn-explore').forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault();
       const data = routeData[btn.dataset.id];
       if (!data) return;
+      lastFocused = btn;
       modalContent.innerHTML = `
         <div class="modal-hero-img">
-          <img src="${data.image}" alt="${data.title}" />
+          <img src="${data.image}" alt="${data.title} — ${data.region}" />
           <div class="modal-hero-overlay"></div>
           <div class="modal-hero-info">
             <span>${data.region}</span>
@@ -230,49 +352,85 @@ document.addEventListener('DOMContentLoaded', () => {
             ${data.highlights.map(h => `<span><i class="fas fa-check-circle"></i> ${h}</span>`).join('')}
           </div>
           <div class="modal-footer-btns">
-            <a href="#booking" class="btn btn-accent" onclick="document.getElementById('modalOverlay').classList.remove('open')"><i class="fas fa-paper-plane"></i> Book This Route</a>
-            <a href="https://wa.me/919876543210" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            <button class="btn btn-accent" data-book-route="${data.title}"><i class="fas fa-paper-plane"></i> Book This Route</button>
+            <a href="${CONFIG.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
           </div>
         </div>`;
       modalOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      setTimeout(() => modalClose.focus(), 100);
+
+      modalContent.querySelector('[data-book-route]').addEventListener('click', (ev) => {
+        ev.preventDefault();
+        prefillRouteAndBook(ev.currentTarget.dataset.bookRoute);
+      });
     });
   });
 
   modalClose.addEventListener('click', closeModal);
   modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  function closeModal() { modalOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    trapFocus(e);
+  });
+  function closeModal() {
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
 
-  // 9. Booking form validation
+  // 9. Booking form — validation + sessionStorage persistence
   const form = document.getElementById('bookingForm');
+  const formFields = ['bName', 'bPhone', 'bRoute', 'bVehicle', 'bDate', 'bGroup', 'bMsg'];
+
+  // Restore draft
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(CONFIG.formStorageKey) || '{}');
+    formFields.forEach(id => { if (saved[id] && document.getElementById(id)) document.getElementById(id).value = saved[id]; });
+  } catch {}
+
+  const saveDraft = () => {
+    const data = {};
+    formFields.forEach(id => { const el = document.getElementById(id); if (el) data[id] = el.value; });
+    try { sessionStorage.setItem(CONFIG.formStorageKey, JSON.stringify(data)); } catch {}
+  };
+  formFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', saveDraft);
+    if (el && el.tagName === 'SELECT') el.addEventListener('change', saveDraft);
+  });
+
   const setErr = (id, msg) => {
     document.getElementById(id).textContent = msg;
-    const field = document.getElementById(id.replace('Err',''));
+    const field = document.getElementById(id.replace('Err', ''));
     if (field) field.classList.add('err');
   };
   const clrErr = id => {
     document.getElementById(id).textContent = '';
-    const field = document.getElementById(id.replace('Err',''));
+    const field = document.getElementById(id.replace('Err', ''));
     if (field) field.classList.remove('err');
   };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
     let valid = true;
+    let firstErr = null;
     const name = document.getElementById('bName').value.trim();
     const phone = document.getElementById('bPhone').value.trim();
     const route = document.getElementById('bRoute').value;
     const date = document.getElementById('bDate').value;
 
-    if (!name || name.length < 2) { setErr('bNameErr','Please enter your name.'); valid = false; } else clrErr('bNameErr');
-    if (!phone || !/^[\d\s+\-()]{7,15}$/.test(phone)) { setErr('bPhoneErr','Enter a valid phone number.'); valid = false; } else clrErr('bPhoneErr');
-    if (!route) { setErr('bRouteErr','Please select a route.'); valid = false; } else clrErr('bRouteErr');
-    if (!date) { setErr('bDateErr','Please pick a start date.'); valid = false; } else {
-      const d = new Date(date), today = new Date(); today.setHours(0,0,0,0);
-      if (d < today) { setErr('bDateErr','Date must be in the future.'); valid = false; } else clrErr('bDateErr');
+    if (!name || name.length < 2) { setErr('bNameErr', 'Please enter your name.'); valid = false; firstErr ||= 'bName'; } else clrErr('bNameErr');
+    if (!phone || !/^[\d\s+\-()]{7,15}$/.test(phone)) { setErr('bPhoneErr', 'Enter a valid phone number.'); valid = false; firstErr ||= 'bPhone'; } else clrErr('bPhoneErr');
+    if (!route) { setErr('bRouteErr', 'Please select a route.'); valid = false; firstErr ||= 'bRoute'; } else clrErr('bRouteErr');
+    if (!date) { setErr('bDateErr', 'Please pick a start date.'); valid = false; firstErr ||= 'bDate'; } else {
+      const d = new Date(date), today = new Date(); today.setHours(0, 0, 0, 0);
+      if (d < today) { setErr('bDateErr', 'Date must be in the future.'); valid = false; firstErr ||= 'bDate'; } else clrErr('bDateErr');
     }
-    if (!valid) return;
+    if (!valid) {
+      if (firstErr) document.getElementById(firstErr).focus();
+      return;
+    }
 
     const btn = document.getElementById('bSubmit');
     btn.disabled = true;
@@ -281,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
       document.getElementById('bSuccess').classList.add('show');
       form.reset();
+      try { sessionStorage.removeItem(CONFIG.formStorageKey); } catch {}
       setTimeout(() => {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send My Trip Request';
@@ -289,16 +448,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1400);
   });
 
-  ['bName','bPhone','bRoute','bDate'].forEach(id => {
+  ['bName', 'bPhone', 'bRoute', 'bDate'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => { el.classList.remove('err'); const errEl = document.getElementById(id+'Err'); if(errEl) errEl.textContent=''; });
+    if (el) el.addEventListener('input', () => { el.classList.remove('err'); const errEl = document.getElementById(id + 'Err'); if (errEl) errEl.textContent = ''; });
   });
 
-  // 10. Set min date
+  // 10. Set min date (fixed: previously off-by-one at month-end)
   const dateInput = document.getElementById('bDate');
   if (dateInput) {
-    const t = new Date();
-    dateInput.min = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()+1).padStart(2,'0')}`;
+    const t = new Date(); t.setDate(t.getDate() + 1);
+    dateInput.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
   }
 
   // 11. Newsletter
@@ -306,6 +465,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (nlForm) {
     nlForm.addEventListener('submit', e => {
       e.preventDefault();
+      const email = nlForm.querySelector('input').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        nlForm.querySelector('input').style.borderColor = '#ef4444';
+        return;
+      }
       nlForm.style.display = 'none';
       document.getElementById('newsletterOk').style.display = 'block';
     });
